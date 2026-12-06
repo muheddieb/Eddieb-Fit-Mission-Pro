@@ -21,12 +21,14 @@ import {
   Watch,
   Calendar,
   Compass,
+  Activity,
 } from 'lucide-react';
 import { UserProfile } from '../../types';
 import { translations } from '../../i18n/translations';
 
 export type NavSection =
   | 'dashboard'
+  | 'dashboardHub'
   | 'weeklySchedule'
   | 'guidance'
   | 'aiCoach'
@@ -82,6 +84,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       title: isRTL ? 'الأساسيات' : 'Core',
       items: [
         { id: 'dashboard', label: isRTL ? 'الرئيسية' : 'Home', icon: LayoutDashboard },
+        { id: 'dashboardHub', label: isRTL ? 'لوحة التدريب' : 'Workout Hub', icon: Activity },
         { id: 'workout', label: isRTL ? 'تمرين اليوم' : "Today's Workout", icon: Dumbbell },
         { id: 'nutrition', label: isRTL ? 'الوجبات والتغذية' : 'Fat-Loss Meals', icon: Utensils },
         { id: 'weeklySchedule', label: isRTL ? 'الجدول الأسبوعي' : 'Weekly Schedule', icon: Calendar },

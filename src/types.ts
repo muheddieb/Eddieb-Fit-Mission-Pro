@@ -92,6 +92,12 @@ export interface Exercise {
   youtubeVideoId?: string;
   youtubeVideoUrl?: string;
   videoStatus?: 'verified' | 'search_ready' | 'fallback';
+  displayName?: string;
+  videoId?: string;
+  videoUrl?: string;
+  videoProvider?: 'youtube' | string;
+  videoSearchKeyword?: string;
+  videoReferenceStatus?: 'verified' | 'pending' | 'missing';
   alternatives: string[]; // Exercise IDs
   tags: string[];
 }

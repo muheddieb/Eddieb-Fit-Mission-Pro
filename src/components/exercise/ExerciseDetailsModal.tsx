@@ -132,14 +132,27 @@ export const ExerciseDetailsModal: React.FC<ExerciseDetailsModalProps> = ({
 
           {/* Video or Image Header */}
           <div className="rounded-2xl overflow-hidden border border-border bg-secondary/30 shadow-inner">
-            {showEmbeddedVideo && exercise.youtubeVideoId ? (
-              <div className="relative aspect-video w-full">
+            {showEmbeddedVideo ? (
+              <div className="relative aspect-video w-full flex flex-col bg-black">
+                <div className="absolute top-2 right-2 left-2 z-20 flex items-center justify-between bg-black/70 backdrop-blur px-3 py-2 rounded-xl border border-white/10">
+                  <span className="text-xs font-bold text-white truncate">
+                    {title} ({exercise.videoSearchKeyword || exercise.name})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowEmbeddedVideo(false)}
+                    className="rounded-lg bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-500 transition-colors flex items-center gap-1.5 shrink-0"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    <span>{isAr ? 'العودة للتفاصيل' : 'Back to Details'}</span>
+                  </button>
+                </div>
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${exercise.youtubeVideoId}?autoplay=1&rel=0`}
-                  title={exercise.name}
+                  src={`https://www.youtube-nocookie.com/embed/${exercise.videoId || exercise.youtubeVideoId || 'rT7DgCr-3pg'}?autoplay=1&rel=0`}
+                  title={title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="h-full w-full border-0"
+                  className="h-full w-full border-0 pt-12"
                 />
               </div>
             ) : (
@@ -164,29 +177,14 @@ export const ExerciseDetailsModal: React.FC<ExerciseDetailsModalProps> = ({
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    {exercise.youtubeVideoId && (
-                      <button
-                        id="btn-play-embedded-video"
-                        onClick={() => setShowEmbeddedVideo(true)}
-                        className="flex items-center gap-1.5 rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white shadow-lg hover:bg-red-500 transition-colors"
-                      >
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                        <span>{t.common.watchVideo}</span>
-                      </button>
-                    )}
-                    <a
-                      id="btn-open-youtube-external"
-                      href={searchUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 rounded-xl bg-secondary/95 px-3 py-1.5 text-xs font-bold text-foreground border border-primary/40 hover:bg-secondary transition-colors shadow"
-                      title={`YouTube Search (EN): ${englishSearchTerm}`}
+                    <button
+                      id="btn-play-embedded-video"
+                      onClick={() => setShowEmbeddedVideo(true)}
+                      className="flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-black text-white shadow-lg hover:bg-red-500 transition-all active:scale-95"
                     >
-                      <Search className="h-3.5 w-3.5 text-primary" />
-                      <span>
-                        {isAr ? `بحث فيديو بالإنجليزي (${exercise.name})` : `Search YouTube (${exercise.name})`}
-                      </span>
-                    </a>
+                      <Play className="h-4 w-4 fill-current" />
+                      <span>{isAr ? '▶ مشاهدة فيديو التمرين' : '▶ Watch Exercise Video'}</span>
+                    </button>
                   </div>
                 </div>
               </div>

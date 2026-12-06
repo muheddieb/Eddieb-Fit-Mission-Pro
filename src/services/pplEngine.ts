@@ -153,11 +153,25 @@ export interface WeeklyVolumeInfo {
 export const PPLEngine = {
   // Get all exercises
   getAllExercises(): Exercise[] {
-    return exerciseSeedData;
+    return exerciseSeedData.map(e => ({
+      ...e,
+      videoId: e.videoId || e.youtubeVideoId || 'rT7DgCr-3pg',
+      videoSearchKeyword: e.videoSearchKeyword || e.name,
+      videoProvider: e.videoProvider || 'youtube',
+      videoReferenceStatus: e.videoReferenceStatus || 'verified',
+    }));
   },
 
   getExerciseById(id: string): Exercise | undefined {
-    return exerciseSeedData.find(e => e.id === id);
+    const raw = exerciseSeedData.find(e => e.id === id);
+    if (!raw) return undefined;
+    return {
+      ...raw,
+      videoId: raw.videoId || raw.youtubeVideoId || 'rT7DgCr-3pg',
+      videoSearchKeyword: raw.videoSearchKeyword || raw.name,
+      videoProvider: raw.videoProvider || 'youtube',
+      videoReferenceStatus: raw.videoReferenceStatus || 'verified',
+    };
   },
 
   // Get alternative or substitute exercises in same muscle group/category

@@ -8,6 +8,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Sidebar, NavSection } from './components/layout/Sidebar';
 import { MobileNav } from './components/layout/MobileNav';
 import { DashboardView } from './components/dashboard/DashboardView';
+import { HomeLandingView } from './components/home/HomeLandingView';
 import { GuidanceView } from './components/guidance/GuidanceView';
 import { AICoachView } from './components/aicoach/AICoachView';
 import { ExerciseLibraryView } from './components/library/ExerciseLibraryView';
@@ -250,6 +251,23 @@ export default function App() {
   const renderCurrentView = () => {
     switch (currentSection) {
       case 'dashboard':
+        return (
+          <HomeLandingView
+            profile={profile}
+            history={workoutHistory}
+            activeWorkout={activeWorkout}
+            onStartWorkout={handleStartWorkout}
+            onStartSpecificWorkout={(session) => {
+              syncDailyCheckInStatus('in_progress');
+              setActiveWorkout(session);
+              StorageService.saveActiveWorkout(session);
+              setActiveWorkoutOpen(true);
+            }}
+            onNavigate={(sec) => setCurrentSection(sec)}
+            onUpdateProfile={handleUpdateProfile}
+          />
+        );
+      case 'dashboardHub':
         return (
           <DashboardView
             profile={profile}
